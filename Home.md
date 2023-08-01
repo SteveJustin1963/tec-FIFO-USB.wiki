@@ -40,7 +40,19 @@ is a USB-to-parallel FIFO interface module that uses the FT245R chip. It allows 
 
 It's important to note that the specific steps and implementation details might vary depending on the USB FIFO interface you're using and the architecture of your 8-bit machine. Additionally, working with low-level hardware like this requires a good understanding of both hardware and software aspects, so be cautious and ensure that you follow safety measures when interfacing with your 8-bit machine.
 
+## explanation of "FTDI async FIFO mapped as a chunk of memory with wait states if FIFO blocks":
 
+**FTDI:** FTDI stands for Future Technology Devices International, a company known for producing semiconductor devices and modules used in various communication interfaces, including USB.
+
+**Async FIFO:** FIFO stands for First-In-First-Out, which is a data storage buffer that allows data to be written to and read from in a first-in-first-out order. An asynchronous FIFO operates independently of the clocks of the systems reading and writing data to it. Asynchronous means that the timing of data transfer is not synchronized to a specific clock signal.
+
+**Mapped as a Chunk of Memory:** The FTDI async FIFO is treated as if it were a block of memory on the computer. This means that data can be written to and read from the FIFO using standard memory read and write operations. The computer interacts with the FIFO as if it were accessing regular memory locations.
+
+**Wait States if FIFO Blocks:** In certain situations, the FIFO might become full (when writing) or empty (when reading), causing it to "block." When a FIFO is blocked, the write operation (in case of a full FIFO) or read operation (in case of an empty FIFO) cannot proceed immediately. To handle this situation, the FTDI async FIFO may introduce "wait states."
+
+**Wait States:** Wait states are periods of time inserted by the system to allow the FIFO to become unblocked. During wait states, the CPU or microcontroller accessing the FIFO pauses its operations and waits until the FIFO is ready for data transfer again. The use of wait states ensures that the data transfer is not lost or corrupted and helps prevent data overflows or underflows in the FIFO.
+
+In summary, the statement is describing an FTDI asynchronous FIFO that is treated as a block of memory, allowing data to be written and read using standard memory access operations. When the FIFO becomes blocked due to fullness (when writing) or emptiness (when reading), wait states are introduced to allow the FIFO to catch up, ensuring reliable and orderly data transfer. This mechanism enables efficient and reliable communication between devices using the FTDI async FIFO.
 
 ## Ref
 - https://www.retrobrewcomputers.org/doku.php?id=boards:ecb:usb-fifo:start
